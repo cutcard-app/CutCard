@@ -859,7 +859,7 @@ async function registerAppointmentPush(){
  if(!('serviceWorker' in navigator)||!('PushManager' in window))throw new Error('این مرورگر از اعلان پس‌زمینه پشتیبانی نمی‌کند؛ Chrome اندروید رو به‌روز کن.');
  const permission=await Notification.requestPermission();
  if(permission!=='granted')throw new Error('اجازه اعلان داده نشد. از تنظیمات سایت، اعلان‌ها رو فعال کن.');
- const reg=await navigator.serviceWorker.ready;
+ await navigator.serviceWorker.register('./sw.js',{scope:'./'});\n  const reg=await navigator.serviceWorker.ready;
  const response=await fetch(SUPABASE_URL+'/functions/v1/appointment-push',{headers:{apikey:SUPABASE_KEY}});
  if(!response.ok)throw new Error('کلید اعلان از سرور دریافت نشد؛ تابع Supabase هنوز راه‌اندازی نشده است.');
  const config=await response.json();if(!config.publicKey)throw new Error('کلید عمومی اعلان در Supabase تنظیم نشده است.');
@@ -1352,7 +1352,7 @@ let deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;$('installApp').classList.remove('hidden')});
 $('installApp').onclick=async()=>{if(!deferredInstallPrompt){msg('برای نصب، منوی مرورگر را باز کن و گزینه Install app یا Add to Home screen را بزن.');return}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installApp').classList.add('hidden')};
 window.addEventListener('appinstalled',()=>{msg('اپلیکیشن CUTCARD نصب شد.');$('installApp').classList.add('hidden')});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}))}
+if('serviceWorker' in navigator){const registerCutcardSW=()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.warn('CUTCARD service worker registration failed',e));if(document.readyState==='complete')registerCutcardSW();else window.addEventListener('load',registerCutcardSW,{once:true})}
 function boot(){const token=new URLSearchParams(location.search).get('card');if(token){publicCard(token);return}load().catch(fail);sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('waitingApproval').classList.add('hidden');$('passwordRecoveryBox').classList.remove('hidden');$('authmsg').textContent='لینک ایمیل تأیید شد؛ رمز جدید را وارد کن.';}})}
 boot();
 
