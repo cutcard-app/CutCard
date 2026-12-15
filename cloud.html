@@ -884,6 +884,7 @@ async function requestAppointmentNotifications(target,token=null){
   const permission=await Notification.requestPermission();
   if(permission!=='granted')throw new Error('اجازه اعلان داده نشد؛ اعلان‌های سایت را در تنظیمات مرورگر مجاز کن.');
   if(!token)throw new Error('کارت مشتری شناسایی نشد؛ QR کد را دوباره اسکن کن.');
+  await navigator.serviceWorker.register('./sw.js',{scope:'./'});
   const reg=await navigator.serviceWorker.ready;
   const response=await fetch(SUPABASE_URL+'/functions/v1/appointment-push',{headers:{apikey:SUPABASE_KEY}});
   if(!response.ok)throw new Error('کلید اعلان از سرور دریافت نشد.');
