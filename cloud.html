@@ -859,7 +859,8 @@ async function registerAppointmentPush(){
  if(!('serviceWorker' in navigator)||!('PushManager' in window))throw new Error('این مرورگر از اعلان پس‌زمینه پشتیبانی نمی‌کند؛ Chrome اندروید رو به‌روز کن.');
  const permission=await Notification.requestPermission();
  if(permission!=='granted')throw new Error('اجازه اعلان داده نشد. از تنظیمات سایت، اعلان‌ها رو فعال کن.');
- await navigator.serviceWorker.register('./sw.js',{scope:'./'});\n  const reg=await navigator.serviceWorker.ready;
+ await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+  const reg=await navigator.serviceWorker.ready;
  const response=await fetch(SUPABASE_URL+'/functions/v1/appointment-push',{headers:{apikey:SUPABASE_KEY}});
  if(!response.ok)throw new Error('کلید اعلان از سرور دریافت نشد؛ تابع Supabase هنوز راه‌اندازی نشده است.');
  const config=await response.json();if(!config.publicKey)throw new Error('کلید عمومی اعلان در Supabase تنظیم نشده است.');
