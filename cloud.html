@@ -615,7 +615,7 @@ body{background:radial-gradient(ellipse at 50% -14%,#3b3326 0%,#151514 34%,#090b
 async function startCutcard(){
 const SUPABASE_URL='https://pmyxvzpbcckdiryqdmfy.supabase.co';
 const SUPABASE_KEY='sb_publishable_1wT15MvFFVQ6wmXcpyAbWg_FPgvbTXx';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
 let turnstileScriptPromise=null;
 function loadTurnstile(){if(window.turnstile)return Promise.resolve();if(!turnstileScriptPromise){turnstileScriptPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.defer=true;script.onload=()=>window.turnstile?resolve():reject(new Error('بارگذاری تأیید امنیتی ناموفق بود.'));script.onerror=()=>reject(new Error('اتصال به سرویس تأیید امنیتی برقرار نشد.'));document.head.appendChild(script)})}return turnstileScriptPromise}
 async function getTurnstileToken(action){await loadTurnstile();const host=document.getElementById('turnstileWidget');if(!host)throw new Error('محل تأیید امنیتی پیدا نشد.');host.innerHTML='';host.style.minHeight='66px';return await new Promise((resolve,reject)=>{let settled=false;const finish=(fn,value)=>{if(settled)return;settled=true;fn(value)};try{window.turnstile.render(host,{sitekey:'0x4AAAAAAGl0XpuELlgkHMHo',action,theme:'dark',callback:token=>finish(resolve,token),'error-callback':()=>finish(reject,new Error('تأیید امنیتی ناموفق بود؛ دوباره تلاش کن.')),'expired-callback':()=>finish(reject,new Error('مهلت تأیید امنیتی تمام شد؛ دوباره تلاش کن.'))})}catch(e){finish(reject,e)}})}
@@ -1460,7 +1460,20 @@ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();def
 $('installApp').onclick=async()=>{if(!deferredInstallPrompt){msg('برای نصب، منوی مرورگر را باز کن و گزینه Install app یا Add to Home screen را بزن.');return}deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installApp').classList.add('hidden')};
 window.addEventListener('appinstalled',()=>{msg('اپلیکیشن CUTCARD نصب شد.');$('installApp').classList.add('hidden')});
 if('serviceWorker' in navigator){const registerCutcardSW=()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.warn('CUTCARD service worker registration failed',e));if(document.readyState==='complete')registerCutcardSW();else window.addEventListener('load',registerCutcardSW,{once:true})}
-function boot(){const token=new URLSearchParams(location.search).get('card');if(token){publicCard(token);return}load().catch(fail);sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('waitingApproval').classList.add('hidden');$('passwordRecoveryBox').classList.remove('hidden');$('authmsg').textContent='لینک ایمیل تأیید شد؛ رمز جدید را وارد کن.';}})}
+function boot(){
+ const token=new URLSearchParams(location.search).get('card');
+ if(token){publicCard(token);return}
+ let authBootStarted=false;
+ const startAuthBoot=()=>{if(authBootStarted)return;authBootStarted=true;load().catch(fail)};
+ sb.auth.onAuthStateChange((event)=>{
+  if(event==='PASSWORD_RECOVERY'){
+   $('auth').classList.remove('hidden');$('app').classList.add('hidden');$('waitingApproval').classList.add('hidden');$('passwordRecoveryBox').classList.remove('hidden');$('authmsg').textContent='لینک ایمیل تأیید شد؛ رمز جدید را وارد کن.';
+  }
+  if(event==='INITIAL_SESSION')setTimeout(startAuthBoot,0);
+ });
+ // Fallback for browsers where the initial auth event is delayed.
+ setTimeout(startAuthBoot,2500);
+}
 
 /* Subtle pointer-driven depth for the digital membership pass */
 document.addEventListener('pointermove',event=>{
