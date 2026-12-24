@@ -734,6 +734,99 @@ table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-s
 #app>.panel:first-child .tabs button:after{font-size:10px!important}
 }
 </style>
+
+<style id="cutcard-mobile-layout-repair">
+@media(max-width:860px){
+  /* Navigation: one normal-flow container; undo the old fixed-bottom bar */
+  .wrap{padding:10px 12px 24px!important}
+  #app>.panel:first-child{
+    position:sticky!important;top:0!important;left:auto!important;right:auto!important;bottom:auto!important;
+    z-index:100!important;width:100%!important;max-height:none!important;overflow:visible!important;
+    display:block!important;margin:0 0 14px!important;padding:9px!important;
+    border:1px solid #c9a96d55!important;border-radius:17px!important;
+    background:linear-gradient(145deg,#202327f5,#141619f7)!important;
+    box-shadow:0 8px 22px #0007,inset 0 1px #ffffff12!important;
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+  }
+  #app>.panel:first-child .tabs{
+    position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+    transform:none!important;width:100%!important;max-width:none!important;
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:5px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;backdrop-filter:none!important
+  }
+  #app>.panel:first-child .tabs button{
+    position:relative!important;display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;gap:5px!important;
+    width:100%!important;min-width:0!important;min-height:64px!important;
+    margin:0!important;padding:7px 2px!important;border:1px solid #ffffff0b!important;
+    border-radius:12px!important;background:#ffffff04!important;
+    color:#d0cec6!important;font-size:0!important;line-height:1.2!important;
+    white-space:normal!important;transform:none!important;box-shadow:none!important
+  }
+  #app>.panel:first-child .tabs button:before{
+    display:grid!important;place-items:center!important;flex:0 0 27px!important;
+    width:27px!important;height:27px!important;border-radius:9px!important;
+    background:#c9a96d16!important;color:#e5c27e!important;font-size:19px!important;line-height:1!important
+  }
+  #app>.panel:first-child .tabs button:after{
+    display:block!important;color:inherit!important;font-size:10px!important;
+    font-weight:750!important;line-height:1.25!important;letter-spacing:0!important;
+    white-space:nowrap!important
+  }
+  #app>.panel:first-child .tabs button.active{
+    color:#ffe3a8!important;background:linear-gradient(180deg,#c9a96d25,#c9a96d0c)!important;
+    border-color:#e1bd745c!important;box-shadow:inset 0 -2px #d9b66b!important
+  }
+  #app>.panel:first-child .tabs button.active:before{background:#d5b16b2b!important;color:#ffe5ad!important}
+  #app>.panel:first-child #who{display:none!important}
+  #notificationUnreadCount{top:2px!important;right:calc(50% - 23px)!important}
+
+  /* Header: keep logo and controls balanced without squeezing either side */
+  .top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-width:0!important;padding:8px 1px 11px!important}
+  .brand{font-size:19px!important;letter-spacing:2px!important;white-space:nowrap!important}
+  .brand small{font-size:7px!important;letter-spacing:1px!important}
+  .top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;min-width:0!important}
+  #installApp,#logout{font-size:10px!important;padding:7px 9px!important;white-space:nowrap!important}
+  .theme-switch{flex:0 0 auto!important}
+
+  /* Customer table becomes visible stacked cards: no sideways swipe to reach actions */
+  #customersView .hide-mobile{overflow:visible!important;margin:0!important}
+  #customersView .hide-mobile table{display:block!important;width:100%!important;overflow:visible!important}
+  #customersView .hide-mobile thead{display:none!important}
+  #customersView .hide-mobile tbody{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  #customersView .hide-mobile tbody tr{
+    display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:7px 10px!important;padding:12px!important;margin:0!important;
+    border:1px solid #ffffff18!important;border-radius:14px!important;
+    background:linear-gradient(145deg,#202428,#15181b)!important
+  }
+  #customersView .hide-mobile tbody td{
+    display:block!important;min-width:0!important;padding:0!important;border:0!important;
+    overflow-wrap:anywhere!important;font-size:12px!important
+  }
+  #customersView .hide-mobile tbody td:first-child{grid-column:1/-1!important;font-size:14px!important;font-weight:750!important}
+  #customersView .hide-mobile tbody td:nth-child(2):before{content:"موبایل";display:block;color:var(--muted);font-size:10px;margin-bottom:3px}
+  #customersView .hide-mobile tbody td:nth-child(3):before{content:"مهرها";display:block;color:var(--muted);font-size:10px;margin-bottom:3px}
+  #customersView .hide-mobile tbody td:last-child{grid-column:1/-1!important}
+  #customersView .hide-mobile tbody td:last-child .btn{width:100%!important;min-height:40px!important;margin:2px 0 0!important}
+  #customersView .customer-avatar-cell{gap:9px!important;min-width:0!important}
+  #customersView .customer-avatar-cell>span:last-child{min-width:0!important;overflow-wrap:anywhere!important}
+  #barberAccountRows>div{display:flex!important;flex-direction:column!important;gap:7px!important}
+  #barberAccountRows>div button{width:100%!important;min-height:42px!important;margin:3px 0 0!important}
+  .appointment-actions{display:flex!important;flex-wrap:wrap!important;gap:7px!important}
+  .appointment-actions .btn{flex:1 1 125px!important;min-width:0!important}
+}
+@media(max-width:390px){
+  .wrap{padding-left:9px!important;padding-right:9px!important}
+  #app>.panel:first-child{padding:7px!important}
+  #app>.panel:first-child .tabs{gap:3px!important}
+  #app>.panel:first-child .tabs button{min-height:60px!important}
+  #app>.panel:first-child .tabs button:after{font-size:9px!important}
+  .brand{font-size:17px!important}
+  .top-actions{gap:3px!important}
+}
+</style>
 </head>
 <body><div id="cutcardIntro" aria-hidden="true"><div class="intro-halo"></div><img class="intro-logo" src="./icon.svg" alt=""><div class="intro-wordmark">CUTCARD</div><svg id="introLogoPaths" viewBox="0 0 512 512" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><path d="M337 147a153 153 0 1 0 0 218"/><path d="M309 197 218 289"/><path d="M309 315 218 223"/><circle cx="197" cy="210" r="23" fill="none"/><circle cx="197" cy="302" r="23" fill="none"/><path d="M307 196 344 159"/><path d="M307 316 344 353"/></svg></div><script>
 (()=>{const intro=document.getElementById('cutcardIntro');if(!intro)return;const isCustomerQR=new URLSearchParams(window.location.search).has('card');if(isCustomerQR)intro.classList.add('customer-qr-intro');const svg=document.getElementById('introLogoPaths');const scale=(isCustomerQR?140:166)/512;const colors=['#fff0bd','#e5c27b','#d3a654','#f8dfa0'];let made=0;const addPoint=(x,y)=>{const dot=document.createElement('i');dot.className='intro-particle'+(made%9===0?' intro-particle-glint':'');const angle=Math.random()*Math.PI*2;const radius=(isCustomerQR?112:155)+Math.random()*(isCustomerQR?82:155);dot.style.setProperty('--sx',Math.cos(angle)*radius+'px');dot.style.setProperty('--sy',Math.sin(angle)*radius+'px');dot.style.setProperty('--tx',((x-256)*scale)+'px');dot.style.setProperty('--ty',((y-256)*scale)+'px');dot.style.setProperty('--delay',(Math.random()*(isCustomerQR?.12:.22))+'s');dot.style.setProperty('--pcolor',colors[made%colors.length]);intro.appendChild(dot);made++};const paths=svg.querySelectorAll('path');const baseCounts=[112,22,22,9,9,8,8];paths.forEach((path,index)=>{const n=Math.max(4,Math.round((baseCounts[index]||12)*(isCustomerQR?.68:1)));const len=path.getTotalLength();for(let j=0;j<n;j++){const p=path.getPointAtLength(len*j/n);addPoint(p.x,p.y)}});svg.querySelectorAll('circle').forEach(circle=>{const cx=+circle.getAttribute('cx'),cy=+circle.getAttribute('cy'),r=+circle.getAttribute('r');const n=isCustomerQR?13:20;for(let j=0;j<n;j++){const a=2*Math.PI*j/n;addPoint(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}});const dismiss=()=>{intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),500)};window.setTimeout(dismiss,isCustomerQR?1500:2350);})();
