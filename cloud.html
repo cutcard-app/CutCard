@@ -70,13 +70,6 @@
 .notification-item.is-unread .notification-item-dot{opacity:1;box-shadow:0 0 9px var(--gold)}
 .notification-empty{display:grid;justify-items:center;gap:7px;padding:24px 12px;color:var(--muted);text-align:center}
 .notification-empty span{font-size:27px;color:var(--gold)}.notification-empty b{font-size:13px;color:#eee}.notification-empty small{font-size:11px}
-.membership-journey{position:relative;margin:12px 0 2px;padding:0 2px 3px}.journey-rail{height:3px;border-radius:9px;background:#ffffff20;overflow:hidden}
-.journey-rail span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#9b7840,#f1d99f);transition:width .7s var(--cc-ease)}
-.journey-stops{display:flex;justify-content:space-between;gap:3px;margin-top:-7px}.journey-stop{display:grid;justify-items:center;gap:5px;min-width:0;color:#8f8c83}
-.journey-stop i{display:grid;place-items:center;width:17px;height:17px;border:1px solid #82704e;border-radius:50%;background:#181818;color:#a89b7c;font-size:8px;font-style:normal}
-.journey-stop small{font-size:8px;white-space:nowrap;color:#a9a49a}.journey-stop.reached i{background:linear-gradient(145deg,#f1d99f,#a98243);border-color:#f1d99f;color:#19150e;box-shadow:0 0 10px #d8b66b44}
-.journey-stop.reached small{color:#e7d2a7}.journey-stop.next i{border-color:#e7c982;box-shadow:0 0 0 3px #d8b66b1c}
-.journey-caption{text-align:center;margin-top:9px;color:#d4bd8c;font-size:9px}
 @media(prefers-reduced-motion:reduce){#shopsView:not(.hidden),#customersView:not(.hidden),#appointmentsView:not(.hidden),#analyticsView:not(.hidden),#notificationCenter:not(.hidden),.cc-page-transition,.cc-page-transition i{animation:none!important;transition:none!important}}
 .appointment-category-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 14px;padding:0;border:0;background:transparent}
 .appointment-category-btn{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;min-height:58px;padding:10px 8px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(150deg,#ffffff0a,#00000018);color:var(--muted);font:inherit;font-size:11px;font-weight:800;cursor:pointer;transition:background .22s,border-color .22s,color .22s,transform .22s,box-shadow .22s}
@@ -1532,11 +1525,6 @@ function startCustomerGiftAutoRefresh(token){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCustomerGiftCards()});
  }
 }
-function membershipJourneyMarkup(current,target){
- const pct=Math.max(0,Math.min(100,Number(current||0)/Math.max(1,Number(target||1))*100));
- const steps=[{at:0,label:'شروع'},{at:25,label:'ادامه'},{at:50,label:'نیمه‌راه'},{at:75,label:'نزدیک'},{at:100,label:'جایزه'}];
- return '<div class="membership-journey" aria-label="مسیر پیشرفت تا جایزه"><div class="journey-rail"><span style="width:'+pct+'%"></span></div><div class="journey-stops">'+steps.map((x,i)=>'<div class="journey-stop '+(pct>=x.at?'reached':'')+' '+(pct<x.at&&(!i||pct>=steps[i-1].at)?'next':'')+'"><i>'+(pct>=x.at?'✓':(i+1))+'</i><small>'+x.label+'</small></div>').join('')+'</div><div class="journey-caption">'+(pct>=100?'مسیر کامل شد؛ جایزه‌ات آماده است':Math.max(0,Number(target||1)-Number(current||0)).toLocaleString('fa-IR')+' مهر تا دریافت جایزه')+'</div></div>';
-}
 function cardMarkup(card){
 const count=Number(card.completed_cards)||0,t=tierInfo(count,card),theme=card.card_theme||'black-gold',themes={'black-gold':['#101010','#29231B','#B89555','#E2D0A2'],'emerald-gold':['#073D32','#16836B','#B89555','#E2D0A2'],'navy-silver':['#101D35','#31547D','#AEBBCB','#E1E6EC']},p=(count>=5?t.colors:(themes[theme]||t.colors)),done=Math.max(0,Number(card.stamps)||0),n=Math.max(2,Number(card.stamp_goal)||10),pct=Math.min(100,done/n*100),left=Math.max(0,n-done),face=avatarFace(card.profile_avatar),display=card.profile_display_name||card.customer_name,accent=card.profile_accent||p[2],level=count>=100?100:count>=50?50:count>=10?10:count>=5?5:0,badges={5:['✦','ELITE'],10:['◆','VIP'],50:['★','LEGEND'],100:['♛','ROYAL']},badge=badges[level];
 let dots='';for(let i=0;i<n;i++){const filled=i<done;dots+='<div class="vault-stamp '+(filled?'is-filled':'')+'" style="--stamp-accent:'+p[2]+'"><span>'+(filled?'✦':'')+'</span></div>'}
@@ -1545,7 +1533,7 @@ return '<article class="member-card vault-card" style="--mc-a:'+p[0]+';--mc-b:'+
 '<header class="vault-top"><div class="vault-brand-lockup"><span class="vault-monogram">C</span><div><div class="member-brand">CUTCARD</div><div class="member-caption">PRIVATE MEMBERSHIP</div></div></div><div class="vault-status"><i></i> DIGITAL PASS</div></header>'+
 '<div class="vault-edition"><span>EXCLUSIVE LOYALTY CLUB</span><b>NO. '+String(card.card_number||'MEMBER').slice(0,12)+'</b></div>'+
 '<section class="vault-profile"><div class="vault-avatar-frame"><span class="member-avatar" style="background:'+accent+'33">'+face+'</span><i>✦</i></div><div class="vault-name"><span>این کارت متعلق است به</span><strong>'+esc(display)+'</strong><small>عضو اختصاصی باشگاه مشتریان</small></div><div class="vault-rank"><span class="vault-rank-icon">'+(badge?badge[0]:'✧')+'</span><b>'+esc(t.title)+'</b><small>'+(badge?badge[1]:'MEMBER')+'</small></div></section>'+
-'<section class="vault-progress"><div class="vault-progress-copy"><div><span class="vault-label">مسیر دریافت جایزه</span><strong>'+done+'<small> / '+n+' مهر</small></strong></div><div class="vault-remaining">'+(left?'<b>'+left+'</b> مهر تا جایزه':'<b>تکمیل شد</b>')+'</div></div><div class="vault-track"><span style="width:'+pct+'%;background:linear-gradient(90deg,'+p[2]+','+p[3]+')"></span></div>'+membershipJourneyMarkup(done,n)+'</section>'+
+'<section class="vault-progress"><div class="vault-progress-copy"><div><span class="vault-label">مسیر دریافت جایزه</span><strong>'+done+'<small> / '+n+' مهر</small></strong></div><div class="vault-remaining">'+(left?'<b>'+left+'</b> مهر تا جایزه':'<b>تکمیل شد</b>')+'</div></div><div class="vault-track"><span style="width:'+pct+'%;background:linear-gradient(90deg,'+p[2]+','+p[3]+')"></span></div></section>'+
 '<section class="vault-stamp-area"><div class="vault-section-title"><span>مهرهای وفاداری</span><small>'+done.toLocaleString('fa-IR')+' از '+n.toLocaleString('fa-IR')+'</small></div><div class="member-stamps vault-stamps">'+dots+'</div></section>'+
 '<footer class="vault-footer"><div class="vault-reward-icon">✧</div><div class="vault-reward-copy"><span>هدیه اختصاصی این کارت</span><strong>'+esc(card.reward_title||'جایزه ویژه')+'</strong></div><div class="vault-completed"><strong>'+count.toLocaleString('fa-IR')+'</strong><span>کارت تکمیل‌شده</span></div></footer>'+
 (done>=n?'<div class="member-unlocked">✦ تبریک! جایزه‌ات آماده دریافت است</div>':'')+
