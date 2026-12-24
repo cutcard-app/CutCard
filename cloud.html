@@ -628,6 +628,23 @@ function applyAppTheme(theme){const allowed=['gold','olive','petrol'];const chos
 const $=id=>document.getElementById(id);let currentUser=null,isAdmin=false,selectedShop=null,shops=[],barberAccountsData=[],barberAccountsPage=0,barberAccountsExpanded=false;
 function msg(t,err=false){$('globalMsg').textContent=t;$('globalMsg').className=err?'muted error':'muted'}
 function fail(e){msg(e?.message||String(e),true)}
+function prepareCustomerBookingChime(){
+ try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return null;const ctx=new AudioCtx();if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx}catch(e){return null}
+}
+function playCustomerBookingChime(ctx){
+ if(!ctx)return;
+ try{
+  const now=ctx.currentTime,master=ctx.createGain();
+  master.gain.setValueAtTime(0.0001,now);master.gain.exponentialRampToValueAtTime(0.34,now+0.035);master.gain.setValueAtTime(0.34,now+0.62);master.gain.exponentialRampToValueAtTime(0.0001,now+1.08);master.connect(ctx.destination);
+  [[523.25,0],[659.25,.17],[783.99,.35],[1046.5,.55]].forEach(([frequency,offset],index)=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain(),start=now+offset,duration=index===3?.48:.42;
+   osc.type='sine';osc.frequency.setValueAtTime(frequency,start);
+   gain.gain.setValueAtTime(0.0001,start);gain.gain.exponentialRampToValueAtTime(index===3?.72:.58,start+.025);gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+   osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+duration+.02);
+  });
+  setTimeout(()=>{try{ctx.close()}catch(e){}},1600);
+ }catch(e){try{ctx.close()}catch(_){}}
+}
 async function call(name,args){const {data,error}=await sb.rpc(name,args);if(error)throw error;return data}
 async function loadBarberProfile(){try{const p=await call('get_my_barber_profile');const v=Array.isArray(p)?p[0]:p;if(!v)return;$('barberDisplayName').value=v.display_name||'';$('barberAvatar').innerHTML=PROFILE_AVATARS.map(a=>'<option value="'+a[0]+'">'+a[1]+'</option>').join('');$('barberAvatar').value=v.avatar||'man';$('barberAccent').value=v.accent||'#c49a55';$('barberAvatarPreview').innerHTML=avatarFace($('barberAvatar').value);$('barberProfilePreviewName').textContent=$('barberDisplayName').value;$('barberDisplayName').oninput=()=>$('barberProfilePreviewName').textContent=$('barberDisplayName').value;$('barberAvatar').onchange=()=>$('barberAvatarPreview').innerHTML=avatarFace($('barberAvatar').value);$('barberAccent').onchange=()=>$('barberAvatarPreview').style.background=$('barberAccent').value+'33';$('saveBarberProfile').onclick=async()=>{try{$('barberProfileMsg').textContent='در حال ذخیره...';await call('update_my_barber_profile',{p_display_name:$('barberDisplayName').value.trim(),p_avatar:$('barberAvatar').value,p_accent:$('barberAccent').value});$('barberProfileMsg').textContent='پروفایل ذخیره شد.';$('who').textContent='حساب: '+(currentUser?.email||'')+' · '+$('barberDisplayName').value.trim()}catch(e){$('barberProfileMsg').textContent=e.message}};}catch(e){$('barberProfileMsg').textContent='برای فعال شدن این بخش، migration پروفایل آرایشگر باید اجرا شود.'}}
 function subscriptionDaysRemaining(shop){
@@ -1357,8 +1374,9 @@ async function renderCustomerAppointmentBooking(token,card){
  $('sendCustomerAppointment').onclick=async()=>{
   const existing=await call('get_customer_appointments',{p_token:token});if((existing||[]).some(a=>['pending','confirmed'].includes(a.status)&&new Date(a.starts_at)>new Date())){await loadPublicCustomerAppointments(token);$('customerAppointmentMsg').textContent='درخواست یا نوبت فعالی داری؛ امکان ثبت درخواست جدید نیست.';return}
   const slot=$('customerAppointmentSlots').dataset.selectedSlot;if(!slot){$('customerAppointmentMsg').textContent='اول یک ساعت خالی انتخاب کن.';return}
+  const bookingChime=prepareCustomerBookingChime();
   const b=$('sendCustomerAppointment');b.disabled=true;$('customerAppointmentMsg').textContent='در حال ارسال درخواست...';
-  try{await call('create_customer_appointment_request',{p_token:token,p_start:new Date(slot).toISOString(),p_duration:Number($('customerAppointmentService').selectedOptions[0]?.dataset.duration||30),p_service:$('customerAppointmentService').value,p_customer_note:$('customerAppointmentNote').value});$('customerAppointmentNote').value='';$('customerAppointmentSlots').dataset.selectedSlot='';$('customerAppointmentMsg').textContent='';await loadPublicCustomerAppointments(token);$('customerAppointmentForm').hidden=true;$('customerAppointmentLockMsg').hidden=false;$('customerAppointmentLockMsg').textContent='درخواست شما با موفقیت ثبت شد. لطفاً منتظر تأیید آرایشگر باشید.';$('customerAppointmentLockMsg').classList.add('appointment-request-success');$('customerAppointmentLockMsg').scrollIntoView({behavior:'smooth',block:'center'});}
+  try{await call('create_customer_appointment_request',{p_token:token,p_start:new Date(slot).toISOString(),p_duration:Number($('customerAppointmentService').selectedOptions[0]?.dataset.duration||30),p_service:$('customerAppointmentService').value,p_customer_note:$('customerAppointmentNote').value});playCustomerBookingChime(bookingChime);$('customerAppointmentNote').value='';$('customerAppointmentSlots').dataset.selectedSlot='';$('customerAppointmentMsg').textContent='';await loadPublicCustomerAppointments(token);$('customerAppointmentForm').hidden=true;$('customerAppointmentLockMsg').hidden=false;$('customerAppointmentLockMsg').textContent='درخواست شما با موفقیت ثبت شد. لطفاً منتظر تأیید آرایشگر باشید.';$('customerAppointmentLockMsg').classList.add('appointment-request-success');$('customerAppointmentLockMsg').scrollIntoView({behavior:'smooth',block:'center'});}
   catch(e){$('customerAppointmentMsg').textContent='درخواست ثبت نشد: '+(e.message.includes('slot_not_available')?'این ساعت همین الان رزرو شد؛ یک ساعت دیگر انتخاب کن.':e.message);await loadPublicAppointmentSlots(token)}finally{b.disabled=false}
  };
  await loadPublicAppointmentSlots(token);await loadPublicCustomerAppointments(token);
