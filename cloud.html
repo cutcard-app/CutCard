@@ -521,6 +521,16 @@ body{background:radial-gradient(ellipse at 50% -14%,#3b3326 0%,#151514 34%,#090b
 #cutcardIntro.customer-qr-intro .intro-wordmark{top:calc(50% + 106px);animation-delay:1s}
 #cutcardIntro.customer-qr-intro .intro-halo{width:min(62vw,290px);animation-duration:1.15s}
 #cutcardIntro.customer-qr-intro .intro-particle{animation-duration:.82s}
+
+/* CUTCARD 3D membership card — reversible visual layer */
+.vault-card{transform:perspective(1100px) rotateX(var(--vault-rx,0deg)) rotateY(var(--vault-ry,0deg)) translateZ(0);transform-style:preserve-3d;transition:transform .22s ease-out,box-shadow .3s ease,border-color .3s ease;will-change:transform;}
+.vault-card:focus-within,.vault-card:hover{box-shadow:0 36px 90px #000d,0 1px 0 #ffffff35 inset,0 0 28px color-mix(in srgb,var(--mc-gold) 13%,transparent)!important;border-color:color-mix(in srgb,var(--mc-gold) 95%,white 18%)!important;}
+.vault-card>*:not(.vault-glare):not(.vault-orbit){transform:translateZ(18px);}
+.vault-card:before{transform:translateZ(5px);pointer-events:none;}
+.vault-card:after{transform:translateZ(2px);}
+.vault-glare{position:absolute;inset:-1px;z-index:2;pointer-events:none;border-radius:inherit;opacity:var(--vault-glare-opacity,0);background:linear-gradient(112deg,transparent 24%,rgba(255,255,255,.02) 38%,rgba(255,255,255,.18) 49%,rgba(255,255,255,.035) 58%,transparent 72%);background-position:var(--vault-glare-x,50%) 50%;mix-blend-mode:screen;transition:opacity .2s ease;}
+.vault-card.is-tilting .vault-glare{opacity:.9;}
+@media(hover:none),(prefers-reduced-motion:reduce){.vault-card{transform:none!important;transition:box-shadow .25s ease!important;will-change:auto}.vault-card>*:not(.vault-glare):not(.vault-orbit){transform:none}.vault-glare{display:none}}
 </style></head>
 <body><div id="cutcardIntro" aria-hidden="true"><div class="intro-halo"></div><img class="intro-logo" src="./icon.svg" alt=""><div class="intro-wordmark">CUTCARD</div><svg id="introLogoPaths" viewBox="0 0 512 512" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><path d="M337 147a153 153 0 1 0 0 218"/><path d="M309 197 218 289"/><path d="M309 315 218 223"/><circle cx="197" cy="210" r="23" fill="none"/><circle cx="197" cy="302" r="23" fill="none"/><path d="M307 196 344 159"/><path d="M307 316 344 353"/></svg></div><script>
 (()=>{const intro=document.getElementById('cutcardIntro');if(!intro)return;const isCustomerQR=new URLSearchParams(window.location.search).has('card');if(isCustomerQR)intro.classList.add('customer-qr-intro');const svg=document.getElementById('introLogoPaths');const scale=(isCustomerQR?140:166)/512;const colors=['#fff0bd','#e5c27b','#d3a654','#f8dfa0'];let made=0;const addPoint=(x,y)=>{const dot=document.createElement('i');dot.className='intro-particle'+(made%9===0?' intro-particle-glint':'');const angle=Math.random()*Math.PI*2;const radius=(isCustomerQR?112:155)+Math.random()*(isCustomerQR?82:155);dot.style.setProperty('--sx',Math.cos(angle)*radius+'px');dot.style.setProperty('--sy',Math.sin(angle)*radius+'px');dot.style.setProperty('--tx',((x-256)*scale)+'px');dot.style.setProperty('--ty',((y-256)*scale)+'px');dot.style.setProperty('--delay',(Math.random()*(isCustomerQR?.12:.22))+'s');dot.style.setProperty('--pcolor',colors[made%colors.length]);intro.appendChild(dot);made++};const paths=svg.querySelectorAll('path');const baseCounts=[112,22,22,9,9,8,8];paths.forEach((path,index)=>{const n=Math.max(4,Math.round((baseCounts[index]||12)*(isCustomerQR?.68:1)));const len=path.getTotalLength();for(let j=0;j<n;j++){const p=path.getPointAtLength(len*j/n);addPoint(p.x,p.y)}});svg.querySelectorAll('circle').forEach(circle=>{const cx=+circle.getAttribute('cx'),cy=+circle.getAttribute('cy'),r=+circle.getAttribute('r');const n=isCustomerQR?13:20;for(let j=0;j<n;j++){const a=2*Math.PI*j/n;addPoint(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}});const dismiss=()=>{intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),500)};window.setTimeout(dismiss,isCustomerQR?1500:2350);})();
@@ -1527,11 +1537,28 @@ function startCustomerGiftAutoRefresh(token){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCustomerGiftCards()});
  }
 }
+
+if(!window.__cutcardVault3D){
+ window.__cutcardVault3D=true;
+ document.addEventListener('pointermove',e=>{
+  if(!e.isPrimary||e.pointerType==='touch')return;
+  const card=e.target.closest?.('.vault-card');if(!card)return;
+  const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  card.style.setProperty('--vault-rx',((.5-y)*7).toFixed(2)+'deg');
+  card.style.setProperty('--vault-ry',((x-.5)*9).toFixed(2)+'deg');
+  card.style.setProperty('--vault-glare-x',(x*100).toFixed(1)+'%');
+  card.classList.add('is-tilting');
+ },{passive:true});
+ document.addEventListener('pointerout',e=>{
+  const card=e.target.closest?.('.vault-card');if(!card||card.contains(e.relatedTarget))return;
+  card.style.setProperty('--vault-rx','0deg');card.style.setProperty('--vault-ry','0deg');card.classList.remove('is-tilting');
+ },{passive:true});
+}
 function cardMarkup(card){
 const count=Number(card.completed_cards)||0,t=tierInfo(count,card),theme=card.card_theme||'black-gold',themes={'black-gold':['#101010','#29231B','#B89555','#E2D0A2'],'emerald-gold':['#073D32','#16836B','#B89555','#E2D0A2'],'navy-silver':['#101D35','#31547D','#AEBBCB','#E1E6EC']},p=(count>=5?t.colors:(themes[theme]||t.colors)),done=Math.max(0,Number(card.stamps)||0),n=Math.max(2,Number(card.stamp_goal)||10),pct=Math.min(100,done/n*100),left=Math.max(0,n-done),face=avatarFace(card.profile_avatar),display=card.profile_display_name||card.customer_name,accent=card.profile_accent||p[2],level=count>=100?100:count>=50?50:count>=10?10:count>=5?5:0,badges={5:['✦','ELITE'],10:['◆','VIP'],50:['★','LEGEND'],100:['♛','ROYAL']},badge=badges[level];
 let dots='';for(let i=0;i<n;i++){const filled=i<done;dots+='<div class="vault-stamp '+(filled?'is-filled':'')+'" style="--stamp-accent:'+p[2]+'"><span>'+(filled?'✦':'')+'</span></div>'}
 return '<article class="member-card vault-card" style="--mc-a:'+p[0]+';--mc-b:'+p[1]+';--mc-gold:'+p[2]+';--mc-text:'+p[3]+';--mc-accent:'+accent+'">'+
-'<div class="vault-orbit vault-orbit-one"></div><div class="vault-orbit vault-orbit-two"></div>'+
+'<div class="vault-orbit vault-orbit-one"></div><div class="vault-orbit vault-orbit-two"></div><div class="vault-glare" aria-hidden="true"></div>'+
 '<header class="vault-top"><div class="vault-brand-lockup"><span class="vault-monogram">C</span><div><div class="member-brand">CUTCARD</div><div class="member-caption">PRIVATE MEMBERSHIP</div></div></div><div class="vault-status"><i></i> DIGITAL PASS</div></header>'+
 '<div class="vault-edition"><span>EXCLUSIVE LOYALTY CLUB</span><b>NO. '+String(card.card_number||'MEMBER').slice(0,12)+'</b></div>'+
 '<section class="vault-profile"><div class="vault-avatar-frame"><span class="member-avatar" style="background:'+accent+'33">'+face+'</span><i>✦</i></div><div class="vault-name"><span>این کارت متعلق است به</span><strong>'+esc(display)+'</strong><small>عضو اختصاصی باشگاه مشتریان</small></div><div class="vault-rank"><span class="vault-rank-icon">'+(badge?badge[0]:'✧')+'</span><b>'+esc(t.title)+'</b><small>'+(badge?badge[1]:'MEMBER')+'</small></div></section>'+
