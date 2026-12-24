@@ -497,6 +497,89 @@ body{background:radial-gradient(ellipse at 50% -14%,#3b3326 0%,#151514 34%,#090b
 .mission-admin-item{padding:12px;border:1px solid #ffffff16;border-radius:13px;background:#ffffff05;margin:8px 0}
 .mission-admin-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 @media(max-width:520px){.public-shop-card,.public-missions{padding:14px}.public-shop-logo{width:54px;height:54px;flex-basis:54px}}
+
+/* FINAL LUXURY BARBER WORKSPACE — structural navigation and responsive shell */
+@media(min-width:861px){
+  .wrap{max-width:1460px;padding:24px 24px 72px}
+  #app{padding-right:252px;min-width:0}
+  #app>.panel:first-child{
+    position:fixed;z-index:900;top:112px;right:max(18px,calc((100vw - 1412px)/2));
+    width:220px;max-height:calc(100vh - 136px);overflow:auto;
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    gap:16px;padding:20px 13px 15px;border:1px solid #c7a66a38;border-radius:25px;
+    background:linear-gradient(165deg,#1b1d20f5,#101214f7 70%,#171715f5);
+    box-shadow:0 24px 70px #0009,inset 0 1px #ffffff12;backdrop-filter:blur(22px)
+  }
+  #app>.panel:first-child:before{
+    content:"CUTCARD";display:block;padding:7px 10px 18px;text-align:center;
+    color:#e7c98e;font-size:21px;font-weight:900;letter-spacing:4px;
+    border-bottom:1px solid #d3b47725;text-shadow:0 0 22px #d8b66b35
+  }
+  #app>.panel:first-child:after{
+    content:"BARBER WORKSPACE";display:block;order:3;text-align:center;
+    color:#817966;font-size:8px;letter-spacing:2.4px;padding-top:8px
+  }
+  #app>.panel:first-child .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:7px}
+  #app>.panel:first-child .tabs button{
+    display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;
+    min-height:48px;padding:10px 13px;border:1px solid transparent;border-radius:14px;
+    background:transparent;color:#b9b8b2;text-align:right;font-size:12px;font-weight:650;
+    transition:background .2s,border-color .2s,transform .2s,color .2s
+  }
+  #app>.panel:first-child .tabs button:before{
+    display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:10px;
+    background:#ffffff0a;color:#c9a96d;font-size:16px;line-height:1
+  }
+  #shopsTab:before{content:"⌂"}
+  #customersTab:before{content:"♙"}
+  #appointmentsTab:before{content:"◷"}
+  #analyticsTab:before{content:"▥"}
+  #notificationCenterToggle:before{content:"♧"}
+  #app>.panel:first-child .tabs button:hover{background:#ffffff09;color:#f2e6ce;transform:translateX(-2px)}
+  #app>.panel:first-child .tabs button.active{
+    color:#f3d89e;background:linear-gradient(100deg,#c7a15b22,#c7a15b08);
+    border-color:#c7a15b45;box-shadow:inset -3px 0 #d9b66b,0 8px 22px #0003
+  }
+  #app>.panel:first-child .tabs button.active:before{background:#c9a96d20;color:#f1d394}
+  #app>.panel:first-child #who{order:2;margin: auto 0 0;padding:12px 9px 0;border-top:1px solid #ffffff12;font-size:10px}
+  #notificationCenter{margin-bottom:16px}
+  #shopsView>.dashboard-hero{min-height:164px;padding:30px 32px;border-radius:26px}
+  #shopsView>.dashboard-stats{gap:14px}
+  #shopsView>.dashboard-stat{min-height:126px;border-radius:20px}
+  #customersView,#appointmentsView,#analyticsView{animation:barberPageEnter .28s ease both}
+}
+@keyframes barberPageEnter{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:860px){
+  .wrap{padding:14px 10px calc(92px + env(safe-area-inset-bottom))}
+  #app{padding:0}
+  #app>.panel:first-child{
+    position:fixed;z-index:1200;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));
+    display:block;padding:8px 7px 7px;margin:0;border:1px solid #c7a66a55;border-radius:20px;
+    background:linear-gradient(145deg,#202225f5,#101214f7);box-shadow:0 12px 42px #000b,inset 0 1px #ffffff12;
+    backdrop-filter:blur(24px)
+  }
+  #app>.panel:first-child .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;flex-wrap:nowrap}
+  #app>.panel:first-child .tabs button{
+    min-width:0;min-height:54px;padding:5px 2px 4px;border:1px solid transparent;border-radius:13px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    background:transparent;color:#aaa9a2;font-size:9px;line-height:1.35;white-space:nowrap
+  }
+  #app>.panel:first-child .tabs button:before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:#8c826e;box-shadow:0 0 0 4px #ffffff08}
+  #app>.panel:first-child .tabs button.active{color:#f0d49a;background:#c9a96d16;border-color:#c9a96d40}
+  #app>.panel:first-child .tabs button.active:before{background:#e5c27e;box-shadow:0 0 0 4px #c9a96d20,0 0 12px #e2c47d}
+  #app>.panel:first-child #who{display:none}
+  #shopsView>.dashboard-hero{align-items:flex-start;flex-direction:column;gap:10px;padding:19px 17px;border-radius:20px}
+  #shopsView>.dashboard-date{align-self:flex-start}
+  #shopsView>.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #shopsView>.dashboard-stat{min-height:100px;padding:13px;border-radius:16px}
+  #analyticsSummary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:390px){
+  #app>.panel:first-child .tabs button{font-size:8px}
+  #app>.panel:first-child{left:6px;right:6px}
+}
+@media(prefers-reduced-motion:reduce){#customersView,#appointmentsView,#analyticsView{animation:none}}
+
 </style><style>
 .settings-accordion{margin:11px 0;border:1px solid #343a42;border-radius:17px;background:linear-gradient(145deg,#1b1f23,#14171a);overflow:hidden;box-shadow:0 10px 28px #0002}
 .settings-accordion>summary{list-style:none;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:3px;padding:15px 48px 15px 16px;min-height:68px;justify-content:center}
