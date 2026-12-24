@@ -78,6 +78,15 @@
 .journey-stop.reached small{color:#e7d2a7}.journey-stop.next i{border-color:#e7c982;box-shadow:0 0 0 3px #d8b66b1c}
 .journey-caption{text-align:center;margin-top:9px;color:#d4bd8c;font-size:9px}
 @media(prefers-reduced-motion:reduce){#shopsView:not(.hidden),#customersView:not(.hidden),#appointmentsView:not(.hidden),#analyticsView:not(.hidden),#notificationCenter:not(.hidden),.cc-page-transition,.cc-page-transition i{animation:none!important;transition:none!important}}
+.appointment-category-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 12px;padding:7px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#ffffff08,#00000018)}
+.appointment-category-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:10px 5px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--muted);font:inherit;cursor:pointer;transition:background .22s,border-color .22s,color .22s,transform .22s}
+.appointment-category-btn:active{transform:scale(.97)}
+.appointment-category-btn.active{border-color:#c49a5577;background:linear-gradient(145deg,#c49a5526,#c49a550b);color:#f3dfb7;box-shadow:inset 0 1px #ffffff12,0 5px 18px #00000020}
+.appointment-category-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:#ffffff0a;color:#c7a568;font-size:17px}
+.appointment-category-btn.active .appointment-category-icon{background:#c49a5528;color:#f0d79f}
+.appointment-category-btn span:not(.appointment-category-icon){font-size:11px;font-weight:800;text-align:center;line-height:1.6}
+.appointment-category-btn small{font-size:10px;opacity:.8}
+@media(max-width:420px){.appointment-category-picker{gap:5px;padding:5px}.appointment-category-btn{min-height:78px;padding:8px 2px}.appointment-category-btn span:not(.appointment-category-icon){font-size:10px}}
 /* CUTCARD avatar studio */
 .profile-setup{max-width:620px;margin:18px auto;padding:22px;border:1px solid #29363a;border-radius:26px;background:linear-gradient(155deg,#171c25,#10141b);box-shadow:0 22px 65px #0009}.profile-setup h2{margin:8px 0;font-size:24px}.profile-setup .intro{color:#aab2bf;line-height:1.85}.profile-kicker{font-size:11px;letter-spacing:2px;color:#72c8b3;font-weight:800}.profile-preview{display:flex;flex-direction:column;align-items:center;padding:18px 10px 12px}.profile-preview-art{width:178px;height:178px;border-radius:50%;overflow:hidden;box-shadow:0 12px 35px #0008,0 0 0 7px #ffffff08}.profile-preview-art svg,.profile-preview-art img{width:100%;height:100%;display:block}.profile-preview-art img,.profile-avatar .face img,.profile-badge img{object-fit:cover;object-position:50% 12%;transform:scale(2.05);transform-origin:50% 18%}.profile-name-preview{width:100%;max-width:390px;display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid #ffffff15;color:#aeb8c5;font-size:13px}.profile-name-preview strong{color:#f3f5f8}.profile-setup .label{display:block;color:#aab2bf;font-size:12px;margin:15px 0 8px}.profile-setup .field{margin-top:7px;background:#0d1219;border:1px solid #303946;border-radius:12px;padding:13px;color:#f5f6f7}.profile-avatar-title{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}.profile-avatar-title h3{margin:0;font-size:14px}.profile-avatar-title small{color:#8e9ba8;font-size:11px}.profile-avatar-grid{display:flex;gap:12px;overflow-x:auto;padding:8px 4px 14px;scrollbar-width:thin}.profile-avatar{flex:0 0 68px;width:68px;height:68px;border:2px solid #ffffff22;background:#26313a;border-radius:50%;padding:0;overflow:hidden;cursor:pointer}.profile-avatar .face,.profile-avatar .face svg,.profile-avatar .face img{display:block;width:100%;height:100%}.profile-avatar.selected{border:3px solid #e8f4f3;box-shadow:0 0 0 3px #14b88b,0 5px 18px #0008;transform:translateY(-2px)}.profile-avatar small{display:none}.profile-colors{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 20px}.profile-color{width:30px;height:30px;border-radius:50%;border:3px solid #ffffff25;cursor:pointer}.profile-color.selected{outline:2px solid #eaf5f3;outline-offset:3px}.profile-badge{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;overflow:hidden;padding:0;margin-left:8px;vertical-align:middle;box-shadow:0 4px 12px #0005}.profile-badge svg,.profile-badge img{display:block;width:100%;height:100%}.customer-avatar-cell{display:flex;align-items:center;gap:8px}.customer-avatar-cell .profile-badge{width:42px;height:42px;margin:0}.card .profile-badge{width:54px;height:54px;border-radius:50%;vertical-align:middle}@media(max-width:520px){.profile-setup{padding:18px 14px}.profile-preview-art{width:156px;height:156px}.profile-avatar{flex-basis:62px;width:62px;height:62px}}
 /* Premium customer QR experience */
@@ -558,9 +567,14 @@ body{background:radial-gradient(ellipse at 50% -14%,#3b3326 0%,#151514 34%,#090b
 <label class="label">یادداشت خصوصی آرایشگر<textarea id="bookingInternalNote" class="field" rows="2" placeholder="مثلاً فید پایین، بالای مو کوتاه نشود"></textarea></label>
 <button id="createBarberAppointment" class="btn primary">ثبت و تأیید نوبت</button><span id="bookingCreateMsg" class="muted"></span></div>
 <div class="appointment-list-head"><h4>مدیریت برنامه نوبت‌ها</h4><div class="appointment-list-controls"><input id="appointmentListDate" type="hidden"><span class="jalali-picker" id="appointmentListDatePicker"><button type="button" class="field jalali-picker-trigger" id="appointmentListDateDisplay" aria-label="انتخاب تاریخ شمسی برنامه نوبت‌ها">انتخاب تاریخ شمسی</button><div class="jalali-calendar" id="appointmentListDateCalendar" hidden></div></span><button id="refreshAppointments" class="btn">تازه‌سازی</button></div></div>
-<div class="tabs" style="margin:10px 0"><button id="appointmentRequestsTab" class="btn active">درخواست‌ها و تغییر وضعیت</button><button id="appointmentConfirmedTab" class="btn">نوبت‌های تأییدشده</button></div>
-<div id="appointmentRequestsView"><p class="muted" style="margin:0 0 10px">درخواست‌های تازه و وضعیت نوبت‌ها اینجا نمایش داده می‌شوند.</p><div id="appointmentRows"><p class="muted">برای نمایش نوبت‌ها، آرایشگاه را انتخاب کن.</p></div></div>
-<div id="appointmentConfirmedView" class="hidden"><h4 style="margin:8px 0">نوبت‌های تأییدشده</h4><p class="muted">اینجا می‌تونی نوبت‌هایی رو که برای مشتری‌ها قطعی کردی، همراه با تاریخ و ساعت دقیقشون ببینی.</p><div id="confirmedAppointmentRows"><p class="muted">هنوز نوبت تأییدشده‌ای برای این روز وجود ندارد.</p></div></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button id="toggleAppointmentLogs" class="btn">گزارش فعالیت‌ها</button></div><div id="appointmentLogsPanel" class="panel hidden" style="margin-top:12px"><h3>گزارش فعالیت‌های سالن</h3><p class="muted">۱۰ اقدام آخر؛ جدیدترین مورد اول نمایش داده می‌شود.</p><div id="appointmentLogsRows"></div></div>
+<div class="appointment-category-picker" role="tablist" aria-label="دسته‌بندی برنامه نوبت‌ها">
+ <button id="appointmentRequestsTab" class="appointment-category-btn active" type="button" role="tab" aria-selected="true"><span class="appointment-category-icon">◷</span><span>درخواست نوبت</span><small id="appointmentRequestsCount">۰</small></button>
+ <button id="appointmentConfirmedTab" class="appointment-category-btn" type="button" role="tab" aria-selected="false"><span class="appointment-category-icon">✓</span><span>نوبت‌های تأییدشده</span><small id="appointmentConfirmedListCount">۰</small></button>
+ <button id="appointmentCompletedTab" class="appointment-category-btn" type="button" role="tab" aria-selected="false"><span class="appointment-category-icon">✦</span><span>نوبت‌های انجام‌شده</span><small id="appointmentCompletedCount">۰</small></button>
+</div>
+<div id="appointmentRequestsView" class="appointment-category-view" role="tabpanel"><p class="muted" style="margin:0 0 10px">درخواست‌هایی که هنوز نیاز به تأیید یا رد دارند.</p><div id="appointmentRows"><p class="muted">برای نمایش نوبت‌ها، آرایشگاه را انتخاب کن.</p></div></div>
+<div id="appointmentConfirmedView" class="appointment-category-view hidden" role="tabpanel"><div id="confirmedAppointmentRows"><p class="muted">هنوز نوبت تأییدشده‌ای برای این روز وجود ندارد.</p></div></div>
+<div id="appointmentCompletedView" class="appointment-category-view hidden" role="tabpanel"><div id="completedAppointmentRows"><p class="muted">هنوز نوبت انجام‌شده‌ای برای این روز وجود ندارد.</p></div></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button id="toggleAppointmentLogs" class="btn">گزارش فعالیت‌ها</button></div><div id="appointmentLogsPanel" class="panel hidden" style="margin-top:12px"><h3>گزارش فعالیت‌های سالن</h3><p class="muted">۱۰ اقدام آخر؛ جدیدترین مورد اول نمایش داده می‌شود.</p><div id="appointmentLogsRows"></div></div>
 </div></section>
 <section id="customersView" class="hidden">
 <div class="panel" style="padding:13px 17px;margin-top:0;display:flex;align-items:center;justify-content:space-between;gap:12px"><div><h2 id="selectedShopName" style="margin:0;font-size:17px">مدیریت آرایشگاه</h2><p class="muted" id="selectedShopMeta" style="margin:3px 0 0"></p></div><button id="toggleFeedbackPanel" class="btn" style="font-size:11px;padding:6px 12px;white-space:nowrap">نظرها</button></div><div id="feedbackPanel" class="panel hidden" style="margin-top:10px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h3 style="margin:0">نظر مشتری‌ها</h3><span class="muted">بازخوردهای ثبت‌شده با QR</span></div><div id="feedbackRows"><p class="muted">برای مشاهده نظرها، این بخش را باز کن.</p></div></div>
@@ -1235,13 +1249,14 @@ let appointmentListMode='requests';
 const recentlyCancelledAppointments=new Map();
 function switchAppointmentListMode(mode){
  appointmentListMode=mode;
- $('appointmentRequestsView').classList.toggle('hidden',mode!=='requests');
- $('appointmentConfirmedView').classList.toggle('hidden',mode!=='confirmed');
- $('appointmentRequestsTab').classList.toggle('active',mode==='requests');
- $('appointmentConfirmedTab').classList.toggle('active',mode==='confirmed');
+ const views={requests:'appointmentRequestsView',confirmed:'appointmentConfirmedView',completed:'appointmentCompletedView'};
+ const tabs={requests:'appointmentRequestsTab',confirmed:'appointmentConfirmedTab',completed:'appointmentCompletedTab'};
+ Object.entries(views).forEach(([key,id])=>$(id).classList.toggle('hidden',key!==mode));
+ Object.entries(tabs).forEach(([key,id])=>{const active=key===mode;$(id).classList.toggle('active',active);$(id).setAttribute('aria-selected',String(active))});
 }
 $('appointmentRequestsTab').onclick=()=>switchAppointmentListMode('requests');
 $('appointmentConfirmedTab').onclick=()=>switchAppointmentListMode('confirmed');
+$('appointmentCompletedTab').onclick=()=>switchAppointmentListMode('completed');
 let appointmentConfirmationTarget=null;
 function closeAppointmentConfirmNoteModal(){
  const modal=$('appointmentConfirmNoteModal');if(modal)modal.classList.add('hidden');
@@ -1304,13 +1319,19 @@ function renderAppointmentRows(rows){
  const visible=list.filter(x=>x.status!=='cancelled'||(recentlyCancelledAppointments.has(x.id)&&now-recentlyCancelledAppointments.get(x.id)<=5000));
  const pending=visible.filter(x=>x.status==='pending').length,confirmed=list.filter(x=>x.status==='confirmed').length;
  $('appointmentPendingCount').textContent=pending.toLocaleString('fa-IR');$('appointmentConfirmedCount').textContent=confirmed.toLocaleString('fa-IR');$('appointmentTotalCount').textContent=(pending+confirmed+list.filter(x=>['completed','no_show'].includes(x.status)).length).toLocaleString('fa-IR');
- const requestRows=visible.filter(x=>x.status!=='confirmed');
+ const requestRows=visible.filter(x=>x.status==='pending');
  const confirmedRows=list.filter(x=>x.status==='confirmed');
- const empty='<div class="appointment-row"><p class="muted">برای این روز نوبتی ثبت نشده است.</p></div>';
+ const completedRows=list.filter(x=>x.status==='completed');
+ const empty='<div class="appointment-row"><p class="muted">برای این روز موردی ثبت نشده است.</p></div>';
+ $('appointmentRequestsCount').textContent=requestRows.length.toLocaleString('fa-IR');
+ $('appointmentConfirmedListCount').textContent=confirmedRows.length.toLocaleString('fa-IR');
+ $('appointmentCompletedCount').textContent=completedRows.length.toLocaleString('fa-IR');
  $('appointmentRows').innerHTML=requestRows.length?requestRows.map(appointmentRowHtml).join(''):empty;
- $('confirmedAppointmentRows').innerHTML=confirmedRows.length?confirmedRows.map(appointmentRowHtml).join(''):'<div class="appointment-row"><p class="muted">برای این روز نوبت تأییدشده‌ای وجود ندارد.</p></div>';
+ $('confirmedAppointmentRows').innerHTML=confirmedRows.length?confirmedRows.map(appointmentRowHtml).join():'<div class="appointment-row"><p class="muted">برای این روز نوبت تأییدشده‌ای وجود ندارد.</p></div>';
+ $('completedAppointmentRows').innerHTML=completedRows.length?completedRows.map(appointmentRowHtml).join():'<div class="appointment-row"><p class="muted">برای این روز نوبت انجام‌شده‌ای وجود ندارد.</p></div>';
  bindAppointmentRowActions($('appointmentRows'),requestRows);
  bindAppointmentRowActions($('confirmedAppointmentRows'),confirmedRows);
+ bindAppointmentRowActions($('completedAppointmentRows'),completedRows);
 }
 async function loadAppointmentActivityLogs(){const box=$('appointmentLogsRows');if(!box||!selectedShop)return;try{const rows=await call('get_shop_appointment_logs',{p_shop_id:selectedShop.id});box.innerHTML=rows?.length?rows.slice(0,10).map(x=>'<article class="appointment-row"><div class="appointment-row-top"><b>'+(x.action==='confirmed'?'تأیید نوبت':'لغو / رد نوبت')+'</b><span class="muted">'+new Date(x.created_at).toLocaleString('fa-IR')+'</span></div><strong>'+esc(x.customer_name)+'</strong><div class="appointment-meta">'+esc(x.service_name)+' · '+fmtAppointmentDate(x.starts_at)+'</div><div class="appointment-meta">'+(x.actor_type==='customer'?'لغو توسط مشتری':'اقدام توسط آرایشگاه')+'</div></article>').join(''):'<p class="muted">هنوز فعالیتی ثبت نشده است.</p>'}catch(e){box.innerHTML='<p class="muted">گزارش در دسترس نیست: '+esc(e.message)+'</p>'}}
 $('toggleAppointmentLogs').onclick=async()=>{const p=$('appointmentLogsPanel');p.classList.toggle('hidden');if(!p.classList.contains('hidden'))await loadAppointmentActivityLogs()};
