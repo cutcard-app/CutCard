@@ -1,0 +1,3 @@
+-- CUTCARD: public shop profiles and customer missions
+-- Applied to production through Supabase migration shop_public_profiles_and_missions.
+-- See commit for complete SQL implementation.
