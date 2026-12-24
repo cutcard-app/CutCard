@@ -699,14 +699,20 @@ function playCustomerBookingChime(ctx){
 function playAppointmentRejectedChime(ctx){
  if(!ctx)return;
  try{
-  const now=ctx.currentTime,master=ctx.createGain();
-  master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(.22,now+.035);master.gain.exponentialRampToValueAtTime(.0001,now+1.02);master.connect(ctx.destination);
-  [[392,0,.34],[311.13,.24,.42],[233.08,.54,.43]].forEach(([frequency,offset,duration])=>{
-   const start=now+offset,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(frequency,start);osc.frequency.exponentialRampToValueAtTime(frequency*.94,start+duration);
-   gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.55,start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-   osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+duration+.02);
+  const now=ctx.currentTime,master=ctx.createGain(),filter=ctx.createBiquadFilter();
+  filter.type='lowpass';filter.frequency.setValueAtTime(1450,now);filter.frequency.exponentialRampToValueAtTime(420,now+1.45);filter.Q.value=.7;
+  master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(.68,now+.035);master.gain.setValueAtTime(.62,now+.28);master.gain.exponentialRampToValueAtTime(.0001,now+1.72);
+  filter.connect(master);master.connect(ctx.destination);
+  [[392,0,.42],[311.13,.29,.48],[233.08,.66,.55],[155.56,1.02,.58]].forEach(([frequency,offset,duration],index)=>{
+   const start=now+offset,osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type=index===3?'triangle':'sawtooth';osc.frequency.setValueAtTime(frequency,start);osc.frequency.exponentialRampToValueAtTime(frequency*.82,start+duration);
+   gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(index===3?.9:.72,start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+   osc.connect(gain);gain.connect(filter);osc.start(start);osc.stop(start+duration+.025);
   });
-  setTimeout(()=>{try{ctx.close()}catch(e){}},1450);
+  const sub=ctx.createOscillator(),subGain=ctx.createGain();sub.type='sine';sub.frequency.setValueAtTime(78,now+.98);sub.frequency.exponentialRampToValueAtTime(48,now+1.68);
+  subGain.gain.setValueAtTime(.0001,now+.98);subGain.gain.exponentialRampToValueAtTime(.42,now+1.06);subGain.gain.exponentialRampToValueAtTime(.0001,now+1.72);
+  sub.connect(subGain);subGain.connect(master);sub.start(now+.98);sub.stop(now+1.75);
+  setTimeout(()=>{try{ctx.close()}catch(e){}},2050);
  }catch(e){try{ctx.close()}catch(_){}}
 }
 async function call(name,args){const {data,error}=await sb.rpc(name,args);if(error)throw error;return data}
