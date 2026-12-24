@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: github-pages-recovery-20261225
   cancel-in-progress: true
 
 jobs:
