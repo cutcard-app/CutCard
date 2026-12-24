@@ -713,6 +713,27 @@ table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-s
 @media(max-width:390px){.wrap{padding-left:8px;padding-right:8px}.brand{font-size:18px}.top-actions{gap:3px}#app>.panel:first-child{left:6px!important;right:6px!important}#app>.panel:first-child .tabs button{min-height:55px!important}#app>.panel:first-child .tabs button:after{font-size:8px}#shopsView>.dashboard-stats>.dashboard-stat{padding:11px 9px}}
 @media(prefers-reduced-motion:reduce){#app>.panel:first-child .tabs button{transition:none!important}}
 </style>
+<style id="cutcard-mobile-top-navigation">
+@media(max-width:860px){
+.wrap{padding-bottom:18px!important}
+#app>.panel:first-child{position:sticky!important;top:0!important;left:auto!important;right:auto!important;bottom:auto!important;z-index:1100!important;width:100%!important;max-height:none!important;overflow:visible!important;margin:0 0 16px!important;padding:10px 8px!important;border-radius:20px!important;border:1px solid #d5b67575!important;background:linear-gradient(150deg,#292a2bf7,#151719fa 72%)!important;box-shadow:0 10px 28px #0008,0 0 20px #d4b16a18,inset 0 1px #ffffff1c!important}
+#app>.panel:first-child .tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;width:100%!important}
+#app>.panel:first-child .tabs button{min-height:76px!important;padding:8px 2px 7px!important;gap:7px!important;border-radius:15px!important;border:1px solid #ffffff0b!important;background:#ffffff05!important;color:#d0cec6!important}
+#app>.panel:first-child .tabs button:before{width:32px!important;height:32px!important;flex-basis:32px!important;border-radius:11px!important;font-size:22px!important;background:#c9a96d16!important;color:#e5c27e!important}
+#app>.panel:first-child .tabs button:after{font-size:11px!important;font-weight:750!important;line-height:1.35!important;letter-spacing:0!important}
+#app>.panel:first-child .tabs button.active{color:#ffe3a8!important;background:linear-gradient(180deg,#c9a96d2b,#c9a96d12)!important;border-color:#e1bd745c!important;box-shadow:inset 0 -3px #d9b66b,0 5px 16px #0005!important}
+#app>.panel:first-child .tabs button.active:before{background:#d5b16b2b!important;color:#ffe5ad!important;box-shadow:0 0 16px #e0bd7540!important}
+#app>.panel:first-child #who{display:none!important}
+#notificationUnreadCount{top:3px!important;right:calc(50% - 25px)!important}
+}
+@media(max-width:390px){
+#app>.panel:first-child{padding:8px 5px!important}
+#app>.panel:first-child .tabs{gap:3px!important}
+#app>.panel:first-child .tabs button{min-height:70px!important}
+#app>.panel:first-child .tabs button:before{width:29px!important;height:29px!important;flex-basis:29px!important;font-size:20px!important}
+#app>.panel:first-child .tabs button:after{font-size:10px!important}
+}
+</style>
 </head>
 <body><div id="cutcardIntro" aria-hidden="true"><div class="intro-halo"></div><img class="intro-logo" src="./icon.svg" alt=""><div class="intro-wordmark">CUTCARD</div><svg id="introLogoPaths" viewBox="0 0 512 512" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><path d="M337 147a153 153 0 1 0 0 218"/><path d="M309 197 218 289"/><path d="M309 315 218 223"/><circle cx="197" cy="210" r="23" fill="none"/><circle cx="197" cy="302" r="23" fill="none"/><path d="M307 196 344 159"/><path d="M307 316 344 353"/></svg></div><script>
 (()=>{const intro=document.getElementById('cutcardIntro');if(!intro)return;const isCustomerQR=new URLSearchParams(window.location.search).has('card');if(isCustomerQR)intro.classList.add('customer-qr-intro');const svg=document.getElementById('introLogoPaths');const scale=(isCustomerQR?140:166)/512;const colors=['#fff0bd','#e5c27b','#d3a654','#f8dfa0'];let made=0;const addPoint=(x,y)=>{const dot=document.createElement('i');dot.className='intro-particle'+(made%9===0?' intro-particle-glint':'');const angle=Math.random()*Math.PI*2;const radius=(isCustomerQR?112:155)+Math.random()*(isCustomerQR?82:155);dot.style.setProperty('--sx',Math.cos(angle)*radius+'px');dot.style.setProperty('--sy',Math.sin(angle)*radius+'px');dot.style.setProperty('--tx',((x-256)*scale)+'px');dot.style.setProperty('--ty',((y-256)*scale)+'px');dot.style.setProperty('--delay',(Math.random()*(isCustomerQR?.12:.22))+'s');dot.style.setProperty('--pcolor',colors[made%colors.length]);intro.appendChild(dot);made++};const paths=svg.querySelectorAll('path');const baseCounts=[112,22,22,9,9,8,8];paths.forEach((path,index)=>{const n=Math.max(4,Math.round((baseCounts[index]||12)*(isCustomerQR?.68:1)));const len=path.getTotalLength();for(let j=0;j<n;j++){const p=path.getPointAtLength(len*j/n);addPoint(p.x,p.y)}});svg.querySelectorAll('circle').forEach(circle=>{const cx=+circle.getAttribute('cx'),cy=+circle.getAttribute('cy'),r=+circle.getAttribute('r');const n=isCustomerQR?13:20;for(let j=0;j<n;j++){const a=2*Math.PI*j/n;addPoint(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}});const dismiss=()=>{intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),500)};window.setTimeout(dismiss,isCustomerQR?1500:2350);})();
