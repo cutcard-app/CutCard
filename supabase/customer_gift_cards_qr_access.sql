@@ -26,4 +26,6 @@ as $function$
 $function$;
 
 revoke all on function public.get_customer_gift_cards(uuid) from public, anon, authenticated;
-grant execute on function public.get_customer_gift_cards(uuid) to anon;
+grant execute on function public.get_customer_gift_cards(uuid) to anon, authenticated;
+
+notify pgrst, 'reload schema';
