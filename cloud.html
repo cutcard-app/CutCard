@@ -660,7 +660,60 @@ main.wrap:has(#app:not(.hidden))>.sound-picker{display:none}
 }
 @media(max-width:420px){main.wrap,main.wrap:has(#app:not(.hidden)){width:calc(100% - 18px)}main.wrap:has(#app:not(.hidden))>.top{padding:10px 12px}#app>.panel:first-child{left:6px;right:6px;bottom:6px;height:66px;min-height:66px;padding:5px}#app>.panel:first-child .tabs .btn{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.workspace-quick-action,.dashboard-stat{transition:none!important}}
-</style></head>
+</style><style id="cutcard-mobile-first-overhaul">
+@media(max-width:860px){
+html,body{width:100%;max-width:100%;overflow-x:hidden}body{font-size:14px}
+.wrap{width:100%;max-width:100%;padding:10px 11px calc(104px + env(safe-area-inset-bottom));margin:0 auto}
+.top{position:relative;z-index:20;display:flex;align-items:center;gap:8px;padding:8px 2px 12px;margin:0 0 12px;border-bottom:1px solid #ffffff12}
+.brand{font-size:20px;letter-spacing:2.5px;line-height:1.2}.brand small{font-size:8px;letter-spacing:1.4px;margin-top:3px}
+.top-actions{gap:5px}.theme-switch{padding:3px;gap:1px}.theme-dot{width:25px;height:25px;padding:3px}.theme-dot span{width:15px;height:15px}
+#installApp,#logout{font-size:10px;padding:7px 9px;border-radius:10px}.sound-picker{display:none!important}
+#app{width:100%;max-width:100%;min-width:0;padding:0;margin:0}
+#app>.panel:first-child{position:fixed!important;z-index:1200!important;left:9px!important;right:9px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;top:auto!important;width:auto!important;max-height:none!important;overflow:visible!important;display:block!important;padding:7px 6px 6px!important;margin:0!important;border:1px solid #c9a96d55!important;border-radius:21px!important;background:linear-gradient(155deg,#252629f7,#111315f8 75%)!important;box-shadow:0 13px 38px #000b,0 0 22px #c9a96d12,inset 0 1px #ffffff18!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#app>.panel:first-child:before,#app>.panel:first-child:after{display:none!important;content:none!important}
+#app>.panel:first-child .tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;flex-wrap:nowrap!important;width:100%}
+#app>.panel:first-child .tabs button{position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0!important;width:100%!important;min-height:58px!important;padding:5px 1px 4px!important;margin:0!important;border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;color:#aaa9a2!important;font-size:0!important;line-height:1!important;white-space:normal!important;box-shadow:none!important;transform:none!important}
+#app>.panel:first-child .tabs button:before{content:"";display:grid!important;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:9px;background:#ffffff0b;color:#c9a96d;font-size:17px;line-height:1}
+#shopsTab:before{content:"⌂"!important}#customersTab:before{content:"♙"!important}#appointmentsTab:before{content:"◷"!important}#analyticsTab:before{content:"▥"!important}#notificationCenterToggle:before{content:"♧"!important}
+#app>.panel:first-child .tabs button:after{display:block;color:inherit;font-size:9px;font-weight:650;line-height:1.3;white-space:nowrap}
+#shopsTab:after{content:"خانه"}#customersTab:after{content:"مشتری‌ها"}#appointmentsTab:after{content:"نوبت‌ها"}#analyticsTab:after{content:"آمار"}#notificationCenterToggle:after{content:"اعلان‌ها"}
+#app>.panel:first-child .tabs button.active{color:#f1d59c!important;background:linear-gradient(180deg,#c9a96d20,#c9a96d08)!important;border-color:#c9a96d42!important}
+#app>.panel:first-child .tabs button.active:before{color:#f4d99f;background:#c9a96d20;box-shadow:0 0 15px #d6b36c22}
+#app>.panel:first-child #who{display:none!important}
+#notificationUnreadCount{position:absolute;top:2px;right:calc(50% - 23px);font-size:9px!important;line-height:16px;min-width:16px;height:16px;padding:0 4px;z-index:2}
+#notificationCenter{margin:0 0 12px!important;padding:14px!important;border-radius:17px}
+#shopsView>.dashboard-hero{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:0;padding:19px 17px;margin:8px 0 12px;border-radius:21px}
+#shopsView>.dashboard-hero h2{font-size:21px;line-height:1.55;margin:6px 0 3px}#shopsView>.dashboard-hero p{font-size:11px;line-height:1.9}
+#shopsView>.dashboard-date{align-self:flex-start;padding:7px 11px;font-size:10px}
+#shopsView>.dashboard-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:0 0 13px}
+#shopsView>.dashboard-stats>.dashboard-stat{min-width:0;min-height:100px;padding:13px 12px;border-radius:17px}
+.dashboard-stat-label{font-size:10px;line-height:1.7}.dashboard-stat-value{font-size:25px;line-height:1.25}.dashboard-stat-note{font-size:9px}
+.panel{min-width:0;max-width:100%;padding:13px!important;margin:9px 0!important;border-radius:17px}
+#customersView>.panel:first-child,#analyticsView>.panel:first-child{padding:13px!important}
+#customersView .grid,#appointmentsView .grid,#analyticsView .grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+#appointmentsView #appointmentSummary{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+#appointmentsView #appointmentSummary .dashboard-stat{min-width:0;padding:10px 7px!important;min-height:78px}
+#appointmentsView #appointmentSummary .dashboard-stat-label{font-size:9px;line-height:1.5}#appointmentsView #appointmentSummary .dashboard-stat-value{font-size:21px}
+#appointmentsView .appointment-head{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+#appointmentsView .appointment-notify-control{width:100%;max-width:none}#appointmentsView .appointment-notify-control .btn{width:100%}
+#appointmentsView .appointment-compose{padding:13px!important;border-radius:16px}#appointmentsView .appointment-settings{padding:12px!important;border-radius:15px}
+#appointmentsView .appointment-day-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#analyticsSummary{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#analyticsSummary .dashboard-stat{min-width:0;padding:12px!important}#analyticsView .panel{overflow:hidden}
+.field,select.field,textarea.field{max-width:100%;min-width:0;width:100%;font-size:16px!important;min-height:44px}
+.btn{min-height:40px;max-width:100%;white-space:normal;line-height:1.5}
+table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap}
+.hide-mobile{max-width:100%;overflow-x:auto}.card{max-width:100%}
+#customersView,#appointmentsView,#analyticsView{min-width:0;width:100%;overflow:hidden}
+#customersView .settings-accordion{margin:9px 0}#customersView .settings-accordion>summary{min-height:62px;padding:12px 43px 12px 12px}
+#customersView .settings-accordion-body{padding:0 9px 10px}#customersView .settings-accordion-body .grid{grid-template-columns:minmax(0,1fr)!important}
+#customerActionsModal>div{width:min(100%,440px)!important;padding:17px!important}
+.appointment-list,.appointment-row,.customer-row{max-width:100%;min-width:0}input,select,textarea{scroll-margin-bottom:120px}
+}
+@media(max-width:390px){.wrap{padding-left:8px;padding-right:8px}.brand{font-size:18px}.top-actions{gap:3px}#app>.panel:first-child{left:6px!important;right:6px!important}#app>.panel:first-child .tabs button{min-height:55px!important}#app>.panel:first-child .tabs button:after{font-size:8px}#shopsView>.dashboard-stats>.dashboard-stat{padding:11px 9px}}
+@media(prefers-reduced-motion:reduce){#app>.panel:first-child .tabs button{transition:none!important}}
+</style>
+</head>
 <body><div id="cutcardIntro" aria-hidden="true"><div class="intro-halo"></div><img class="intro-logo" src="./icon.svg" alt=""><div class="intro-wordmark">CUTCARD</div><svg id="introLogoPaths" viewBox="0 0 512 512" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><path d="M337 147a153 153 0 1 0 0 218"/><path d="M309 197 218 289"/><path d="M309 315 218 223"/><circle cx="197" cy="210" r="23" fill="none"/><circle cx="197" cy="302" r="23" fill="none"/><path d="M307 196 344 159"/><path d="M307 316 344 353"/></svg></div><script>
 (()=>{const intro=document.getElementById('cutcardIntro');if(!intro)return;const isCustomerQR=new URLSearchParams(window.location.search).has('card');if(isCustomerQR)intro.classList.add('customer-qr-intro');const svg=document.getElementById('introLogoPaths');const scale=(isCustomerQR?140:166)/512;const colors=['#fff0bd','#e5c27b','#d3a654','#f8dfa0'];let made=0;const addPoint=(x,y)=>{const dot=document.createElement('i');dot.className='intro-particle'+(made%9===0?' intro-particle-glint':'');const angle=Math.random()*Math.PI*2;const radius=(isCustomerQR?112:155)+Math.random()*(isCustomerQR?82:155);dot.style.setProperty('--sx',Math.cos(angle)*radius+'px');dot.style.setProperty('--sy',Math.sin(angle)*radius+'px');dot.style.setProperty('--tx',((x-256)*scale)+'px');dot.style.setProperty('--ty',((y-256)*scale)+'px');dot.style.setProperty('--delay',(Math.random()*(isCustomerQR?.12:.22))+'s');dot.style.setProperty('--pcolor',colors[made%colors.length]);intro.appendChild(dot);made++};const paths=svg.querySelectorAll('path');const baseCounts=[112,22,22,9,9,8,8];paths.forEach((path,index)=>{const n=Math.max(4,Math.round((baseCounts[index]||12)*(isCustomerQR?.68:1)));const len=path.getTotalLength();for(let j=0;j<n;j++){const p=path.getPointAtLength(len*j/n);addPoint(p.x,p.y)}});svg.querySelectorAll('circle').forEach(circle=>{const cx=+circle.getAttribute('cx'),cy=+circle.getAttribute('cy'),r=+circle.getAttribute('r');const n=isCustomerQR?13:20;for(let j=0;j<n;j++){const a=2*Math.PI*j/n;addPoint(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}});const dismiss=()=>{intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),500)};window.setTimeout(dismiss,isCustomerQR?1500:2350);})();
 </script>
