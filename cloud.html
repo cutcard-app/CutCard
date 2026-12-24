@@ -407,6 +407,37 @@ body:not(.public-mode) .top-actions .theme-switch{flex:0 0 auto}
 
 /* Login password rope feedback — isolated to the sign-in form */
 .login-password-label{position:relative;display:block}.password-rope-stage{display:block;height:50px;margin:2px auto 0;max-width:330px;opacity:.82;transition:opacity .25s ease}.password-rope-stage svg{display:block;width:100%;height:50px;overflow:visible}.rope-line{fill:none;stroke:#b88d4c;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #0008);transition:d .45s cubic-bezier(.2,.7,.2,1),stroke .3s ease,transform .4s ease,opacity .25s ease}.rope-highlight{fill:none;stroke:#f0d39a;stroke-width:.8;stroke-linecap:round;opacity:.62;pointer-events:none;transition:d .45s cubic-bezier(.2,.7,.2,1),opacity .25s ease}.rope-weight{fill:#f1d39a;stroke:#8d672f;stroke-width:.6;filter:drop-shadow(0 1px 2px #0008);opacity:0;transition:opacity .2s ease}.rope-success-check{fill:none;stroke:#83d6a5;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;opacity:0;transition:stroke-dashoffset .48s ease,opacity .2s ease}.password-rope-stage[data-state="typing"]{opacity:1}.password-rope-stage[data-state="wrong"]{opacity:1}.password-rope-stage[data-state="wrong"] .rope-line{stroke:#d8756b;filter:drop-shadow(0 0 3px #d8756b55)}.password-rope-stage[data-state="wrong"] .rope-left{transform:translate(-9px,-3px)}.password-rope-stage[data-state="wrong"] .rope-right{transform:translate(9px,-3px)}.password-rope-stage[data-state="wrong"] .rope-weight{opacity:0!important}.password-rope-stage[data-state="success"]{opacity:1}.password-rope-stage[data-state="success"] .rope-line,.password-rope-stage[data-state="success"] .rope-highlight{opacity:0;transform:scaleX(.2)}.password-rope-stage[data-state="success"] .rope-weight{opacity:0!important}.password-rope-stage[data-state="success"] .rope-success-check{opacity:1;stroke-dashoffset:0}@media(prefers-reduced-motion:reduce){.password-rope-stage *{animation:none!important;transition:none!important}}
+
+/* CUTCARD — Black Champagne premium refresh */
+:root{--gold:#dfc184;--gold-soft:#f5e4bd;--gold-deep:#987344}
+body{background:radial-gradient(ellipse at 50% -14%,#3b3326 0%,#151514 34%,#090b0d 76%);background-attachment:fixed}
+.brand{position:relative;color:#f4ead5;text-shadow:0 0 24px #d8b77935}
+.brand:before{content:"";display:inline-block;width:7px;height:7px;margin:0 0 4px 8px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px #dfc184aa}
+#app>.panel:first-child{border:1px solid #c9a96d30;background:linear-gradient(110deg,#ffffff0a,#c9a96d08);box-shadow:0 12px 35px #0005}
+.dashboard-hero{border-color:#d8b77955;background:radial-gradient(ellipse at 85% 0%,#d8b77926,transparent 46%),radial-gradient(ellipse at 8% 100%,#b58b4b12,transparent 42%),linear-gradient(125deg,#28251f,#17191b 65%,#101214);box-shadow:0 22px 60px #0007,0 1px 0 #ffffff12 inset}
+.dashboard-hero:before{content:"C";position:absolute;left:25px;bottom:-45px;font:900 190px/1 Georgia,serif;color:#dfc184;opacity:.055;pointer-events:none}
+.dashboard-hero:after{content:"✦";color:#dfc18422}
+.dashboard-eyebrow{color:#e4c990}
+.dashboard-date{border-color:#d8b77944;background:#0b0c0dbb;box-shadow:0 5px 18px #0004}
+.dashboard-stat{border-color:#d8b7792b;background:linear-gradient(145deg,#24221d,#17191b 72%);box-shadow:0 12px 28px #0004,0 1px 0 #ffffff0b inset;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.dashboard-stat:hover{transform:translateY(-3px);border-color:#d8b77970;box-shadow:0 18px 34px #0006,0 0 22px #d8b7790c}
+.dashboard-stat-value{color:#e5c98e;text-shadow:0 0 18px #d8b77922}
+.panel{border-color:color-mix(in srgb,var(--gold) 19%,var(--line))}
+.btn.primary{background:linear-gradient(130deg,#f3dfb2,#d2ad6d 58%,#a77b43);box-shadow:0 7px 20px #c39b5a24}
+.btn.primary:hover{filter:brightness(1.07);box-shadow:0 9px 26px #c39b5a35}
+.vault-card{transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out,box-shadow .25s ease,border-color .25s ease;box-shadow:0 30px 85px #000c,0 1px 0 #ffffff2a inset!important}
+.vault-card:focus-within,.vault-card:hover{box-shadow:0 36px 95px #000d,0 0 32px #d8b7791a,0 1px 0 #ffffff35 inset!important}
+.vault-card .vault-top,.vault-card .vault-edition,.vault-card .vault-profile,.vault-card .vault-progress,.vault-card .vault-stamp-area,.vault-card .vault-footer,.vault-card .vault-serial{transform:translateZ(12px)}
+.vault-card .vault-stamp,.vault-card .vault-stamp-area .vault-stamp{transition:transform .25s ease,filter .25s ease,box-shadow .25s ease}
+.vault-card .vault-stamp.is-filled{filter:drop-shadow(0 0 7px #f2d89b55);animation:champagneStamp .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes champagneStamp{0%{transform:scale(.62) rotate(-12deg);filter:brightness(1.7)}65%{transform:scale(1.13) rotate(4deg)}100%{transform:scale(1);filter:brightness(1)}}
+#celebrationOverlay{background:radial-gradient(circle at 50% 42%,#6a512c 0%,#211b13 34%,#08090d 78%);backdrop-filter:blur(7px)}
+#celebrationOverlay .big-star{color:#f3d89e;text-shadow:0 0 24px #e4c17a,0 0 60px #b88d4c}
+#celebrationOverlay h1{color:#f7e6bf;text-shadow:0 4px 28px #d8b77933}
+#celebrationOverlay .spark{box-shadow:0 0 10px color-mix(in srgb,var(--color) 65%,transparent)}
+@media(max-width:600px){.dashboard-hero:before{font-size:130px;left:8px;bottom:-25px}.dashboard-stat:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.vault-card,.dashboard-stat,.vault-card .vault-stamp.is-filled{transition:none!important;animation:none!important}}
+
 </style><style>
 .settings-accordion{margin:11px 0;border:1px solid #343a42;border-radius:17px;background:linear-gradient(145deg,#1b1f23,#14171a);overflow:hidden;box-shadow:0 10px 28px #0002}
 .settings-accordion>summary{list-style:none;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:3px;padding:15px 48px 15px 16px;min-height:68px;justify-content:center}
@@ -1363,6 +1394,21 @@ $('installApp').onclick=async()=>{if(!deferredInstallPrompt){msg('برای نص�
 window.addEventListener('appinstalled',()=>{msg('اپلیکیشن CUTCARD نصب شد.');$('installApp').classList.add('hidden')});
 if('serviceWorker' in navigator){const registerCutcardSW=()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.warn('CUTCARD service worker registration failed',e));if(document.readyState==='complete')registerCutcardSW();else window.addEventListener('load',registerCutcardSW,{once:true})}
 function boot(){const token=new URLSearchParams(location.search).get('card');if(token){publicCard(token);return}load().catch(fail);sb.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('waitingApproval').classList.add('hidden');$('passwordRecoveryBox').classList.remove('hidden');$('authmsg').textContent='لینک ایمیل تأیید شد؛ رمز جدید را وارد کن.';}})}
+
+/* Subtle pointer-driven depth for the digital membership pass */
+document.addEventListener('pointermove',event=>{
+ const card=event.target instanceof Element?event.target.closest('.vault-card'):null;
+ if(!card||event.pointerType!=='mouse')return;
+ const rect=card.getBoundingClientRect();
+ const x=(event.clientX-rect.left)/rect.width-.5;
+ const y=(event.clientY-rect.top)/rect.height-.5;
+ card.style.transform='perspective(1100px) rotateX('+(-y*4.2).toFixed(2)+'deg) rotateY('+(x*5.2).toFixed(2)+'deg) translateY(-2px)';
+});
+document.addEventListener('pointerout',event=>{
+ const card=event.target instanceof Element?event.target.closest('.vault-card'):null;
+ if(card&&(!event.relatedTarget||!card.contains(event.relatedTarget)))card.style.transform='';
+});
+
 boot();
 
 /* CUTCARD selectable premium interaction sounds */
