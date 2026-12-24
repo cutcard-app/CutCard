@@ -2,6 +2,7 @@
 alter table public.shops
   add column if not exists public_description text not null default '',
   add column if not exists public_address text not null default '',
+  add column if not exists public_phone text not null default '',
   add column if not exists public_instagram text not null default '',
   add column if not exists public_services text not null default '',
   add column if not exists public_logo_url text not null default '';
@@ -27,11 +28,13 @@ create index if not exists shop_missions_shop_active_idx on public.shop_missions
 alter table public.shop_missions enable row level security;
 revoke all on table public.shop_missions from public, anon, authenticated;
 
-create or replace function public.update_shop_public_profile(
-  p_shop_id uuid,p_description text,p_address text,p_instagram text,p_services text,p_logo_url text
+drop function if exists public.update_shop_public_profile(uuid,text,text,text,text,text);
+
+create function public.update_shop_public_profile(
+  p_shop_id uuid,p_description text,p_address text,p_phone text,p_instagram text,p_services text,p_logo_url text
 ) returns void language plpgsql security definer set search_path to ''
-as $$
-declare v_logo text := nullif(btrim(coalesce(p_logo_url,'')),'');
+as $
+declare v_logo text := nullif(btrim(coalesce(p_logo_url,'')),''); v_phone text := btrim(coalesce(p_phone,''));
 begin
   if auth.uid() is null then raise exception 'not_authenticated'; end if;
   if not (public.is_super_admin() or exists (
@@ -39,17 +42,18 @@ begin
   )) then raise exception 'shop_access_denied'; end if;
   if char_length(coalesce(p_description,'')) > 500 then raise exception 'description_too_long'; end if;
   if char_length(coalesce(p_address,'')) > 180 then raise exception 'address_too_long'; end if;
+  if char_length(v_phone) > 40 then raise exception 'phone_too_long'; end if;
   if char_length(coalesce(p_instagram,'')) > 80 then raise exception 'instagram_too_long'; end if;
   if char_length(coalesce(p_services,'')) > 800 then raise exception 'services_too_long'; end if;
   if v_logo is not null and (char_length(v_logo)>500 or v_logo !~* '^https?://') then raise exception 'invalid_logo_url'; end if;
-  update public.shops set public_description=btrim(coalesce(p_description,'')),public_address=btrim(coalesce(p_address,'')),
+  update public.shops set public_description=btrim(coalesce(p_description,'')),public_address=btrim(coalesce(p_address,'')),public_phone=v_phone,
     public_instagram=btrim(coalesce(p_instagram,'')),public_services=btrim(coalesce(p_services,'')),public_logo_url=coalesce(v_logo,'')
   where id=p_shop_id;
   if not found then raise exception 'shop_not_found'; end if;
 end;
 $$;
-revoke all on function public.update_shop_public_profile(uuid,text,text,text,text,text) from public, anon, authenticated;
-grant execute on function public.update_shop_public_profile(uuid,text,text,text,text,text) to authenticated;
+revoke all on function public.update_shop_public_profile(uuid,text,text,text,text,text,text) from public, anon, authenticated;
+grant execute on function public.update_shop_public_profile(uuid,text,text,text,text,text,text) to authenticated;
 
 create or replace function public.list_shop_missions(p_shop_id uuid)
 returns jsonb language plpgsql stable security definer set search_path to ''
@@ -121,7 +125,7 @@ returns jsonb language plpgsql stable security definer set search_path to ''
 as $$
 declare v jsonb;
 begin
-  select jsonb_build_object('name',s.name,'manager_name',s.manager_name,'phone',s.phone,'description',s.public_description,
+  select jsonb_build_object('name',s.name,'manager_name',s.manager_name,'phone',s.public_phone,'description',s.public_description,
     'address',s.public_address,'instagram',s.public_instagram,'services',s.public_services,'logo_url',s.public_logo_url)
   into v from public.customers c join public.shops s on s.id=c.shop_id
   where c.card_token=p_token and s.is_active=true;
